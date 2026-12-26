@@ -1,30 +1,61 @@
 #include<stdio.h>
-class rectangle
+class operation
 {
-    int l;
-    int b,area;
+    
+    int b,a,c,sum,sub,mul;
+    float div;
     public:
-    rectangle(int,int);
+    operation(int,int,int);
     void clc();
     void output();
 };
-rectangle::rectangle(int x,int y)
+operation::operation(int x,int y,int z)
 {
-    l=x;
+    a=x;
     b=y;
+    c=z;
 }
-void rectangle::clc()
+void operation::clc()
 {
-   area = l*b;
+   if(c==1)
+   {
+    sum=a+b;
+   }
+   if(c==2)
+   {
+    sub=a-b;
+   }
+   if(c==3)
+   {
+    mul=a*b;
+   }
+   if(c==4)
+   {
+    div=(float)a/b;
+   }
 }
-void rectangle::output()
+void operation::output()
 {
-    printf("\narea of rectangle %d",area);
-    
+    if(c==1)
+    {
+      printf("sum = %d",sum);
+    }
+    if(c==2)
+    {
+        printf("sub = %d",sub);
+    }
+    if(c==3)
+    {
+        printf("mul = %d",mul);
+    }
+    if(c==4)
+    {
+        printf("div %f",div);
+    }
 }
 int main ()
 {
-    rectangle ob(2,4);
+    operation ob(4,2,4);
     
     ob.clc();
     ob.output();
