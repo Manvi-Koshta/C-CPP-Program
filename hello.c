@@ -10,15 +10,15 @@ void main()
         scanf("%d",&a[i]);
 
     }
-    for(i=0;i<n-1;i++)
+    for(i=0;i<n;i++)
     {
-        for(j=0;j<n-1-i;j++)
+        for(j=i+1;j<n;j++)
         {
-            if(a[j]>a[j+1])
+            if(a[i]>a[j])
             {
-                temp=a[j];
-                a[j]=a[j+1];
-                a[j+1]=temp;
+                temp=a[i];
+                a[i]=a[j];
+                a[j]=temp;
             }
         }
     }
