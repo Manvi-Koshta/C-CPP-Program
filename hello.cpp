@@ -1,34 +1,32 @@
 #include<stdio.h>
-class student
+class rectangle
 {
-    char name[100];
-    float roll;
+    int l;
+    int b,area;
     public:
-    student();
-    void input();
+    rectangle(int,int);
+    void clc();
     void output();
 };
-student::student()
+rectangle::rectangle(int x,int y)
 {
-    printf("enter student detail");
+    l=x;
+    b=y;
 }
-void student::input()
+void rectangle::clc()
 {
-   printf ("\nenter a student name");
-   scanf("%s",name);
-   printf("\nenter a roll num");
-   scanf("%f",&roll);
+   area = l*b;
 }
-void student::output()
+void rectangle::output()
 {
-    printf("\nstudent name %s",name);
-    printf("\nroll num %f",roll);
+    printf("\narea of rectangle %d",area);
+    
 }
 int main ()
 {
-    student ob;
+    rectangle ob(2,4);
     
-    ob.input();
+    ob.clc();
     ob.output();
     return 0;
 }
