@@ -1,7 +1,7 @@
 #include<stdio.h>
 void main()
 {
-    int a[10],n,i,j,temp;
+    int a[10],n,i,j,key;
     printf("enter a num of elements");
     scanf("%d",&n);
     printf("enter a elements of array");
@@ -10,17 +10,19 @@ void main()
         scanf("%d",&a[i]);
 
     }
-    for(i=0;i<n;i++)
+    for(i=1;i<=n;i++)
     {
-        for(j=i+1;j<n;j++)
+        key=a[i];
+        for(j=i-1;j>=0;j--)
         {
-            if(a[i]>a[j])
+            if(a[j]>key)
             {
-                temp=a[i];
-                a[i]=a[j];
-                a[j]=temp;
+               a[j+1]=a[j];
             }
+            else
+             break;
         }
+        a[j+1]= key;
     }
     printf("sorted array");
     for(i=0;i<=n;i++)
