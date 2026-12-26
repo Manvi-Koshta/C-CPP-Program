@@ -1,61 +1,34 @@
 #include<stdio.h>
-class operation
+class employee
 {
     
-    int b,a,c,sum,sub,mul;
-    float div;
+    int salary ,bonus,id,total;
+    
     public:
-    operation(int,int,int);
+    employee(int,int,int);
     void clc();
     void output();
 };
-operation::operation(int x,int y,int z)
+employee::employee(int x,int y,int z)
 {
-    a=x;
-    b=y;
-    c=z;
+    id=x;
+    salary=y;
+    bonus=z;
 }
-void operation::clc()
+void employee::clc()
 {
-   if(c==1)
-   {
-    sum=a+b;
-   }
-   if(c==2)
-   {
-    sub=a-b;
-   }
-   if(c==3)
-   {
-    mul=a*b;
-   }
-   if(c==4)
-   {
-    div=(float)a/b;
-   }
+ total = salary+bonus;
 }
-void operation::output()
+void employee::output()
 {
-    if(c==1)
-    {
-      printf("sum = %d",sum);
-    }
-    if(c==2)
-    {
-        printf("sub = %d",sub);
-    }
-    if(c==3)
-    {
-        printf("mul = %d",mul);
-    }
-    if(c==4)
-    {
-        printf("div %f",div);
-    }
+    printf("employee id = %d",id);
+    printf("\nsalary = %d",salary);
+    printf("\nbonus = %d",bonus);
+    printf("\ntotal salary=%d",total);
 }
 int main ()
 {
-    operation ob(4,2,4);
+    employee ob(13445,200000,40000);
     
     ob.clc();
     ob.output();
