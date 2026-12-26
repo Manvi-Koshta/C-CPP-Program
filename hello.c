@@ -1,7 +1,7 @@
 #include<stdio.h>
 void main()
 {
-    int a[10],n,i,j,key;
+    int a[10],n,i,l,h,mid,key;
     printf("enter a num of elements");
     scanf("%d",&n);
     printf("enter a elements of array");
@@ -10,25 +10,32 @@ void main()
         scanf("%d",&a[i]);
 
     }
-    for(i=1;i<=n;i++)
+    printf("enter a elements to search");
+    scanf("%d",&key);
+    l=0;
+    h=n-1;
+    while(l<=h)
     {
-        key=a[i];
-        for(j=i-1;j>=0;j--)
+        mid=(l+h)/2;
+        if(a[mid]==key)
         {
-            if(a[j]>key)
-            {
-               a[j+1]=a[j];
-            }
-            else
-             break;
+          printf("elements found");
+          break;
         }
-        a[j+1]= key;
+        else if(a[mid]<key)
+        {
+            l=mid+1;
+        }
+        else
+         h=mid-1;
+             
     }
-    printf("sorted array");
-    for(i=0;i<=n;i++)
+        
+    if(l>h)
     {
-        printf("%d",a[i]);
+      printf("element not found");
     }
+    
 }
 
  
